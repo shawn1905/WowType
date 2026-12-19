@@ -197,7 +197,7 @@ public struct WowtypeConfig: Equatable {
 
     public var horizontal = true
     public var arrowKeys = ArrowKeys.candidates
-    public var pageSize = 9
+    public var pageSize = 7
     public var pageKeysMinus = true
     public var pageKeysBracket = false
     public var pageKeysComma = false
@@ -297,7 +297,7 @@ public struct WowtypeConfig: Equatable {
     /// 词库文件，空串用安装包里的雾凇词库；文件不在也用自带的
     public var lexicon = ""
     /// 候选字号（磅），只有 macOS 有：Linux 上字号跟着 fcitx5 主题
-    public var candidateFontSize = 17
+    public var candidateFontSize = 15
     /// 互译（Shift 在 中 → 英 → 译 之间切）
     public var translate = false
     public var translateTarget = "en"
