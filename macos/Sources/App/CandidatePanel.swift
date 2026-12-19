@@ -21,13 +21,13 @@ struct CandidateTheme {
     var row: NSColor
 
     static let light = CandidateTheme(
-        background: .rgb(0xFFFFFF), border: .rgb(0xDCE3DF), text: .rgb(0x1D2321), label: .rgb(0x7A8580),
-        highlight: .rgb(0x0EAF76), highlightText: .rgb(0xFFFFFF), arrow: .rgb(0x0EAF76),
-        row: .rgb(0x0EAF76, alpha: 0.12))
+        background: .rgb(0xFFFFFF, alpha: 0.32), border: .rgb(0xFFFFFF, alpha: 0.40), text: .rgb(0x1D1D1F), label: .rgb(0x636366),
+        highlight: .rgb(0x007AFF), highlightText: .rgb(0xFFFFFF), arrow: .rgb(0x007AFF),
+        row: .rgb(0x007AFF, alpha: 0.14))
     static let dark = CandidateTheme(
-        background: .rgb(0x25292B), border: .rgb(0x3B4144), text: .rgb(0xE6EAE8), label: .rgb(0x8E9894),
-        highlight: .rgb(0x13B57C), highlightText: .rgb(0xFFFFFF), arrow: .rgb(0x3CCB93),
-        row: .rgb(0x13B57C, alpha: 0.2))
+        background: .rgb(0x101012, alpha: 0.10), border: .rgb(0xFFFFFF, alpha: 0.12), text: .rgb(0xF5F5F7), label: .rgb(0xB8B8BD),
+        highlight: .rgb(0x0A84FF), highlightText: .rgb(0xFFFFFF), arrow: .rgb(0x0A84FF),
+        row: .rgb(0x0A84FF, alpha: 0.24))
 
     static func matching(_ appearance: NSAppearance) -> CandidateTheme {
         appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua ? dark : light
@@ -57,19 +57,19 @@ struct CandidateLayout {
         var leading = false
     }
 
-    static let cornerRadius: CGFloat = 12
-    static let cellRadius: CGFloat = 7
+    static let cornerRadius: CGFloat = 10
+    static let cellRadius: CGFloat = 6
     /// 框边到候选底
-    static let inset = NSSize(width: 7, height: 7)
+    static let inset = NSSize(width: 4, height: 4)
     /// 候选底到字
-    static let cellPadding = NSSize(width: 8, height: 4)
+    static let cellPadding = NSSize(width: 6, height: 2)
     /// 候选之间（左右、上下）
     static let spacing: CGFloat = 2
     /// 序号和词之间
-    static let labelGap: CGFloat = 4
+    static let labelGap: CGFloat = 3
     /// 一个翻页箭头占的宽度；箭头和最后一个候选隔开 arrowGap
-    static let arrowWidth: CGFloat = 13
-    static let arrowGap: CGFloat = 4
+    static let arrowWidth: CGFloat = 11
+    static let arrowGap: CGFloat = 3
     /// 展开面板最底下放箭头的那一行有多高
     static let arrowRowHeight: CGFloat = 16
     /// 提示和候选之间
@@ -492,7 +492,20 @@ final class CandidatePanel {
         // 鼠标能点候选、翻页箭头，能滚轮翻页（CandidateView）；面板不会变成前台窗口，应用的输入框一直是焦点
         panel.ignoresMouseEvents = false
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .transient]
-        panel.contentView = view
+        // 毛玻璃底：NSVisualEffectView 直接作为 contentView，透出背后窗口的模糊
+        panel.appearance = NSAppearance(named: .darkAqua)
+        let effect = NSVisualEffectView(frame: NSRect(x: 0, y: 0, width: 100, height: 30))
+        effect.material = .hudWindow
+        effect.blendingMode = .behindWindow
+        effect.state = .active
+        effect.isEmphasized = false
+        effect.wantsLayer = true
+        effect.layer?.cornerRadius = CandidateLayout.cornerRadius
+        effect.layer?.masksToBounds = true
+        view.frame = effect.bounds
+        view.autoresizingMask = [.width, .height]
+        effect.addSubview(view)
+        panel.contentView = effect
     }
 
     func hide() {
