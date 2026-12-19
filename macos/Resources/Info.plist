@@ -39,7 +39,7 @@
 	<key>TISInputSourceID</key>
 	<string>io.github.gloridust.inputmethod.WowType</string>
 	<key>InputMethodConnectionName</key>
-	<string>io.github.gloridust.inputmethod.WowType_Connection</string>
+	<string>WowType_Connection</string>
 	<key>InputMethodServerControllerClass</key>
 	<string>WowTypeInputController</string>
 	<key>InputMethodServerDelegateClass</key>
